@@ -24,6 +24,11 @@
           bone: '#F2EFE7',
           signal: { DEFAULT: '#FF5821', deep: '#E84A16' },
           steel: '#C8D0D8',
+          /* Regla de color:
+             signal (naranja) = acción, alerta, marca.  gain (verde) = SOLO resultados positivos
+             (ganancias, activos, disponible, riesgo bajo). Nunca como decoración.
+             Nunca depender solo del color: acompañar con ▲▼, "+", ● o una palabra. */
+          gain: { DEFAULT: '#3DD68C', soft: 'rgba(61,214,140,0.14)' },   // Verde: solo para lo positivo
           line: 'rgba(242,239,231,0.09)',
           'line-strong': 'rgba(242,239,231,0.18)',
         },
@@ -79,15 +84,19 @@
 
 <!-- Barra superior: símbolo + folio técnico -->
 <div class="border-b border-line">
-  <div class="mx-auto flex h-14 max-w-[1160px] items-center justify-between px-4 sm:px-6 lg:px-10">
-    <a href="#" class="flex items-center gap-2.5" aria-label="ON RISK">
+  <div class="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
+    <a href="cosecha.html" class="flex shrink-0 items-center gap-2.5" aria-label="ON RISK">
       <svg class="h-7 w-7" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M14 42 A37 37 0 0 1 86 42 L72 42 A23 23 0 0 0 28 42 Z" fill="#F2EFE7"/>
         <path d="M14 58 A37 37 0 0 0 86 58 L72 58 A23 23 0 0 1 28 58 Z" fill="#F2EFE7"/>
         <rect x="14" y="47.5" width="50" height="5" fill="#FF5821"/><rect x="64" y="44" width="22" height="12" fill="#FF5821"/>
       </svg>
-      <span class="font-display text-2xl leading-none tracking-wide">ON RISK<sup class="ml-0.5 font-mono text-[8px] align-top">™</sup></span>
+      <span class="hidden font-display text-2xl leading-none tracking-wide sm:inline">ON RISK<sup class="ml-0.5 font-mono text-[8px] align-top">™</sup></span>
     </a>
+    <nav class="flex h-full items-stretch gap-1" aria-label="Secciones">
+      <a href="cosecha.html" class="flex items-center px-3 font-mono text-[11px] uppercase text-steel/60 hover:text-bone">Capital</a>
+      <a href="index.html" aria-current="page" class="relative flex items-center px-3 font-mono text-[11px] uppercase text-bone after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-signal">Tu red</a>
+    </nav>
     <div class="flex items-center gap-3">
       <span class="hidden font-mono text-[11px] text-steel/60 sm:inline">RED / <span id="folioDate"></span></span>
       <button data-open-modal="howModal" aria-label="Cómo funciona" class="grid h-10 w-10 place-items-center rounded-ctl border border-line-strong font-mono text-sm hover:border-bone/50">?</button>
@@ -197,8 +206,8 @@
   <!-- Resumen -->
   <section aria-label="Resumen" class="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-4">
     <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Tu red</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statNetwork">0</span></p><p class="text-[11px] text-steel/50">personas en 6 niveles</p></div>
-    <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Activos</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statActive">0</span></p><p id="statActivePct" class="text-[11px] text-steel/50">0% de tu red</p></div>
-    <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Volumen</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statVolume">$0</span></p><p class="text-[11px] text-steel/50">operado por tu red · 30 días <span id="statVolumeDelta" class="font-mono text-signal"></span></p></div>
+    <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Activos</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statActive" class="text-gain">0</span></p><p id="statActivePct" class="text-[11px] text-steel/50">0% de tu red</p></div>
+    <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Volumen</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statVolume">$0</span></p><p class="text-[11px] text-steel/50">operado por tu red · 30 días <span id="statVolumeDelta" class="font-mono"></span></p></div>
     <div class="bg-ink-1 px-4 py-4 sm:px-6"><p class="font-mono text-[10px] uppercase text-steel/55">Comisiones</p><p class="tnum mt-1 font-display text-[34px] leading-none"><span id="statComm">$0</span></p><p class="text-[11px] text-steel/50">acumuladas</p></div>
   </section>
 
@@ -240,7 +249,7 @@
     <aside aria-label="Actividad de la red" class="rounded-card border border-line bg-ink-1 p-2 lg:col-start-2 lg:row-start-2">
       <div class="flex items-center justify-between px-2 pb-1.5 pt-1.5">
         <p class="font-mono text-[11px] uppercase text-steel/60">05 / Actividad</p>
-        <span class="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-signal"><span class="pulse-dot h-1.5 w-1.5 bg-signal"></span>En vivo</span>
+        <span class="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase text-gain"><span class="pulse-dot h-1.5 w-1.5 rounded-full bg-gain"></span>En vivo</span>
       </div>
       <ul id="feed" class="divide-y divide-line lg:grid lg:grid-cols-2 lg:gap-x-6 lg:divide-y-0" aria-live="polite"></ul>
     </aside>
@@ -461,6 +470,7 @@
     shown.vol = vol;
     const dv = DATA.volumePrev30 ? Math.round((vol / DATA.volumePrev30 - 1) * 100) : null;
     $('#statVolumeDelta').textContent = dv === null ? '' : `${dv >= 0 ? '▲' : '▼'} ${Math.abs(dv)}%`;
+    $('#statVolumeDelta').className = `font-mono ${dv >= 0 ? 'text-gain' : 'text-signal'}`;
     shown.comm = DATA.commissions; shown.withdraw = DATA.toWithdraw;
 
     const wb = $('#withdrawBtn');
@@ -498,7 +508,7 @@
             <span class="font-display text-[22px] leading-none ${sel ? 'text-bone' : 'text-steel/80'}">NIVEL ${l.level}</span>
             <span class="tnum font-mono text-[11px] ${sel ? 'text-signal' : 'text-steel/50'}">${l.pct.toFixed(2)}%</span>
           </span>
-          <span class="tnum mt-1 font-mono text-[10px] text-steel/50">${list.length} pers. · ${act} activos</span>
+          <span class="tnum mt-1 font-mono text-[10px] text-steel/50">${list.length} pers. · <span class="${act ? 'text-gain' : ''}">${act} activos</span></span>
           <span class="mt-1.5 h-[3px] w-full bg-steel/10"><span class="block h-full ${sel ? 'bg-signal' : 'bg-steel/50'}" style="width:${w}%"></span></span>
         </button></li>`;
     }).join('');
@@ -532,8 +542,8 @@
           </span>
           <span class="flex shrink-0 items-center gap-3">
             <span class="text-right">
-              <span class="tnum block font-mono text-sm font-semibold ${i.gives > 0 ? 'text-signal' : 'text-steel/50'}">${i.gives > 0 ? '+' : ''}${money(i.gives)}</span>
-              <span class="block font-mono text-[10px] uppercase ${i.active ? 'text-bone/70' : 'text-steel/40'}">${i.active ? '● Activo' : '○ Inactivo'}</span>
+              <span class="tnum block font-mono text-sm font-semibold ${i.gives > 0 ? 'text-gain' : 'text-steel/50'}">${i.gives > 0 ? '+' : ''}${money(i.gives)}</span>
+              <span class="block font-mono text-[10px] uppercase ${i.active ? 'text-gain' : 'text-steel/40'}">${i.active ? '● Activo' : '○ Inactivo'}</span>
             </span>
             <svg class="h-4 w-4 text-steel/40 transition-transform group-hover:translate-x-0.5 group-hover:text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>
           </span>
@@ -558,7 +568,7 @@
 
   const feedItem = (f, anim) => `<li class="${anim ? 'feed-in ' : ''}flex items-center justify-between gap-3 px-2 py-2.5 text-xs lg:border-b lg:border-line">
       <span class="min-w-0 truncate text-steel/55"><b class="font-mono font-medium text-bone/85">${esc(short(f.w))}</b> ${f.you ? 'te generó' : 'ganó de su red'} · ${esc(f.ago)}</span>
-      <span class="tnum shrink-0 font-mono font-semibold text-signal">+${money(f.amt)}</span></li>`;
+      <span class="tnum shrink-0 font-mono font-semibold text-gain">+${money(f.amt)}</span></li>`;
   const renderFeed = () => { $('#feed').innerHTML = DATA.feed.slice(0, CONFIG.feedMax).map(f => feedItem(f)).join(''); };
   function pushFeed(item) {
     if (!item && document.hidden) return;
@@ -603,7 +613,7 @@
     $('#dAvatar').className = `grid h-12 w-12 shrink-0 place-items-center font-display text-2xl ${i.active ? 'bg-signal text-ink' : 'border border-line-strong text-steel/60'}`;
     $('#dKicker').textContent = `Nivel ${i.level} · recibes ${lv.pct.toFixed(2)}%`;
     $('#dTitle').textContent = i.code;
-    $('#dStatus').innerHTML = i.active ? `<span class="text-bone">● Activo</span> <span class="text-steel/50">· ${esc(i.lastActive)}</span>` : `<span class="text-steel/50">○ Inactivo · última actividad ${esc(i.lastActive)}</span>`;
+    $('#dStatus').innerHTML = i.active ? `<span class="text-gain">● Activo</span> <span class="text-steel/50">· ${esc(i.lastActive)}</span>` : `<span class="text-steel/50">○ Inactivo · última actividad ${esc(i.lastActive)}</span>`;
 
     $('#dBody').innerHTML = `
       <div class="bg-bone p-4 text-ink">
@@ -615,7 +625,7 @@
       <div class="mt-4">
         <div class="flex items-center justify-between"><p class="font-mono text-[10px] uppercase text-steel/55">Últimos 14 días</p><p class="font-mono text-[10px] text-steel/40">USD / día</p></div>
         <div class="mt-2 flex h-24 items-end gap-[3px] border-b border-line" role="img" aria-label="Comisiones de los últimos 14 días">
-          ${i.daily.map((v, k) => `<span class="group relative flex-1 ${v > 0 ? (k === 13 ? 'bg-signal' : 'bg-signal/55 hover:bg-signal') : 'bg-steel/10'}" style="height:${v > 0 ? Math.max(6, v / max * 100) : 4}%">
+          ${i.daily.map((v, k) => `<span class="group relative flex-1 ${v > 0 ? (k === 13 ? 'bg-gain shadow-[inset_0_2px_0_#F2EFE7]' : 'bg-gain/80 hover:bg-gain') : 'bg-steel/10'}" style="height:${v > 0 ? Math.max(6, v / max * 100) : 4}%">
               <span class="pointer-events-none absolute -top-6 left-1/2 hidden -translate-x-1/2 whitespace-nowrap bg-bone px-1.5 py-0.5 font-mono text-[10px] text-ink group-hover:block">${money(v)}</span></span>`).join('')}
         </div>
         <div class="mt-1 flex justify-between font-mono text-[10px] text-steel/40"><span>hace 14 d</span><span>hoy</span></div>
@@ -639,7 +649,7 @@
       <div class="mt-5">
         <p class="font-mono text-[10px] uppercase text-steel/55">Comisiones recientes</p>
         <ul class="mt-1.5 divide-y divide-line border-y border-line">
-          ${i.commissions.length ? i.commissions.map(c => `<li class="flex items-center justify-between py-2.5 text-sm"><span class="text-steel/75">${dayStr(c.date)}</span><span class="tnum font-mono font-semibold text-signal">+${money(c.amount)}</span></li>`).join('')
+          ${i.commissions.length ? i.commissions.map(c => `<li class="flex items-center justify-between py-2.5 text-sm"><span class="text-steel/75">${dayStr(c.date)}</span><span class="tnum font-mono font-semibold text-gain">+${money(c.amount)}</span></li>`).join('')
             : '<li class="py-4 text-sm text-steel/50">Sin comisiones recientes. Se reflejan cuando esta persona opera.</li>'}
         </ul>
       </div>
@@ -664,7 +674,7 @@
   /* ========= SERPENTINAS ========= */
   const confetti = (() => {
     const cv = $('#confetti'), ctx = cv.getContext('2d');
-    const COLORS = ['#FF5821', '#FF5821', '#F2EFE7', '#C8D0D8', '#E84A16'];
+    const COLORS = ['#FF5821', '#FF5821', '#F2EFE7', '#C8D0D8', '#3DD68C', '#3DD68C'];
     let parts = [], raf = 0, W = 0, H = 0, dpr = 1;
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     addEventListener('resize', size); size();
